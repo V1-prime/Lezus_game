@@ -1,0 +1,30 @@
+[Setup]
+AppName=Lezus
+AppVersion=1.0
+DefaultDirName={pf}\Lezus
+DefaultGroupName=Lezus
+OutputDir=Output
+OutputBaseFilename=Setup
+Compression=lzma
+SolidCompression=yes
+SetupIconFile=C:\Users\Varvara\PycharmProjects\PythonProject\dist\main\Lezus.ico
+
+[Files]
+Source: "C:\Users\Varvara\PycharmProjects\PythonProject\dist\main\main.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "C:\Users\Varvara\PycharmProjects\PythonProject\dist\main\Lezus.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "C:\Users\Varvara\PycharmProjects\PythonProject\dist\main\character_animation\*"; DestDir: "{app}\character_animation"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "C:\Users\Varvara\PycharmProjects\PythonProject\dist\main\score_items\*"; DestDir: "{app}\score_items"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "C:\Users\Varvara\PycharmProjects\PythonProject\dist\main\sounds\*"; DestDir: "{app}\sounds"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+
+[Tasks]
+Name: "desktopicon"; Description: "Створити ярлик на робочому столі"; GroupDescription: "Додаткові параметри"; Flags: unchecked
+
+
+[Icons]
+Name: "{group}\Lezus"; Filename: "{app}\main.exe"; IconFilename: "{app}\Lezus.ico"
+Name: "{userdesktop}\Lezus"; Filename: "{app}\main.exe"; IconFilename: "{app}\Lezus.ico"; Tasks: desktopicon
+Name: "{group}\deleteLezus"; Filename: "{uninstallexe}"
+
+[Run]
+Filename: "{app}\main.exe"; Description: "Запустити Lezus"; Flags: nowait postinstall skipifsilent
